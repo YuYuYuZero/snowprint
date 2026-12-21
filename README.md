@@ -38,7 +38,7 @@ AI 干活越来越快，人理解它干了什么的成本却没有降下来。�
 ## 三步试用
 
 ```bash
-npm install -g github:YuYuYuZero/snowprint   # 需要 Node.js 22+
+npm install -g https://github.com/YuYuYuZero/snowprint/archive/refs/heads/main.tar.gz   # 需要 Node.js 22+
 snowprint setup                              # 选模型：已登录的 Claude Code / Codex 等不用 key，也可以填 API key
 snowprint                                    # 启动观察员，浏览器打开「你的 AI 轨迹」
 ```
@@ -71,9 +71,9 @@ snowprint                                    # 启动观察员，浏览器打开
 
 ```bash
 # A. 直接从 GitHub 安装（现在就能用）
-npm install -g github:YuYuYuZero/snowprint
+npm install -g https://github.com/YuYuYuZero/snowprint/archive/refs/heads/main.tar.gz
 #    不想全局安装，也可以直接运行
-npx github:YuYuYuZero/snowprint
+npx -y --package=https://github.com/YuYuYuZero/snowprint/archive/refs/heads/main.tar.gz snowprint
 
 # B. 从 npm（发布后可用）
 npx snowprint@latest
@@ -87,6 +87,8 @@ npm link             # 之后可以在任何地方运行 snowprint
 ```
 
 三个系统的命令一样；Windows 上在 PowerShell 或终端里运行。更新：重新运行一次安装命令。
+
+> 不要用 `npm install -g github:YuYuYuZero/snowprint`：npm 11 的这种写法装完是一个指向临时目录的坏链接，运行时报找不到文件。用上面的打包链接。
 
 ### 3. 选一个模型（可选，但推荐）
 
@@ -270,11 +272,13 @@ snowprint sessions / doctor / config --init
 
 所有模型调用都经过同一个调用层（`src/llm/runner.ts`）：按 `llm.provider` 选提供方（见上面的提供方表），`llm.model` 为空时用提供方的默认模型。三类提供方：
 
-- **已登录的 agent CLI**（Claude Code、agy）：无头运行，不开放任何工具。
+- **已登录的 agent CLI**（Claude Code、Codex、Gemini CLI、Qwen Code、agy）：无头运行（比如 `codex exec --sandbox read-only --ephemeral`），只读、不开放工具，用的是那个命令行已登录的账号，不需要 API key。
 - **Anthropic API**：官方 SDK，要求 JSON schema 输出。
 - **其他 API**：OpenAI 兼容接口（OpenAI 和所有国内厂商）和 Gemini 原生接口，直接发 HTTP。先要求严格的 JSON schema；接口不支持就退到 JSON 模式，再不行就在提示词里附上 schema。返回的 JSON 都会按 schema 检查。
 
 答案按提示词哈希缓存在 `~/.snowprint/cache/`，同样的输入不会再花一次调用。
+
+**什么时候调用模型**：默认只在你点「一键总结」时——先逐轮解读这个会话里还没解读的轮次（最多 24 轮），再整理整个会话，做完跳到脑图。开了自动解读（`setup --auto-read`）的话，下面的流程在后台对每一轮新对话自动进行。
 
 | 步骤 | 什么时候 | 一次调用看什么 | 产出 | 提示词 |
 |---|---|---|---|---|
@@ -328,6 +332,7 @@ snowprint sessions / doctor / config --init
 - 不用 key 的命令行：Claude Code 和 Codex 实测过；Gemini CLI 和 Qwen Code 按它们的文档实现，还没在真机上跑过。
 - Codex 和 Claude Code 的格式来自真实记录；DeepSeek Harness 和三个聊天导出格式是按官方文档和样例实现的，还没用真实导出验证过，遇到读不了的请提 issue 并附上（脱敏后的）样例。
 - 聊天应用只能导出、不能实时读取：想看新对话要重新导出、重新导入。
+- 粘贴进对话的图片：Claude Code 的会话记录里存着图片本身，能显示；其他来源目前只标出「这条消息带了图片」。AI 的网页搜索：Claude Code 记录了结果链接，侧栏能列出来；其他来源只有搜索词，可以一键在搜索引擎里重搜。
 - 各提供方的默认模型名会过时；过时时会自动从模型列表里换一个，也可以用 `snowprint setup` 重新选。
 - 成果识别靠规则：带 `index.html` 的文件夹算一个应用，单个完整 HTML 算一个页面，文档按标题命名，代码按最近的包清单归组；回答需要足够长、且那一轮没产出文件。脚本运行时生成的文件（比如画出来的图）目前识别不到。
 - 构件切分是启发式的，不是完整的语法分析。没有名字的代码块按行号命名，不参与跨会话合并。
@@ -340,7 +345,7 @@ snowprint sessions / doctor / config --init
 ## 分发与发布（维护者）
 
 - **GitHub 仓库是主页**：README、Issues、Releases；CI（`.github/workflows/ci.yml`）在 macOS、Linux、Windows × Node 22、24 上跑测试。
-- **编译产物随仓库提交**：`dist/src`、`dist/web` 是提交进仓库的，这样 `npm i -g github:YuYuYuZero/snowprint` 不用在安装时编译。改了 `src/` 或 `web/src/` 后要 `npm run build` 再提交；CI 会检查它们是不是最新的。
+- **编译产物随仓库提交**：`dist/src`、`dist/web` 是提交进仓库的，这样从 GitHub 安装时不用编译。安装要用打包链接 `https://github.com/YuYuYuZero/snowprint/archive/refs/heads/main.tar.gz`：npm 11 的 `npm i -g github:用户/仓库` 会留下一个指向已删除临时目录的链接，装完不能用。改了 `src/` 或 `web/src/` 后要 `npm run build` 再提交；CI 会检查它们是不是最新的。
 - **npm**：`npm publish` 之前会自动构建并跑测试（`prepublishOnly`）；发布后用户用 `npx snowprint@latest` 或 `npm i -g snowprint`。
 - **Releases**：`npm pack` 生成 `snowprint-<版本>.tgz`，附在 GitHub Release 上，没有 npm 也能 `npm i -g ./snowprint-<版本>.tgz`。
 - **在线示例**：用 `snowprint share` 导出一个示例文件夹，放到 GitHub Pages，别人不装也能先看效果。

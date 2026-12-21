@@ -207,7 +207,7 @@ export async function main(argv) {
                 const d = r.data;
                 console.log(`观察员运行中（pid ${st.pid}，自 ${fmtTime(st.startedAt)}）`);
                 console.log(`  页面：${d.url}`);
-                console.log(`  项目 ${d.projects} 个 · 会话 ${d.sessions} 个 · 待解读 ${d.queue} 轮 · 模型 ${d.llm === 'on' ? `开（${d.provider ?? ''}）` : '关'}`);
+                console.log(`  项目 ${d.projects} 个 · 会话 ${d.sessions} 个 · 待解读 ${d.queue} 轮 · 自动解读 ${d.llm === 'on' ? `开（${d.provider ?? ''}）` : '关（点「一键总结」时才调用模型）'}`);
                 if (d.activity)
                     console.log(`  正在：${d.activity}`);
                 if (d.error)
