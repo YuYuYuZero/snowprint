@@ -9,7 +9,7 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { basename, isAbsolute, join, relative, resolve } from 'node:path';
-import { foldPath, textMentions } from '../paths.js';
+import { canonicalPath, foldPath, textMentions } from '../paths.js';
 import { saveImage, searchLinks } from './common.js';
 export const AGENT_ID = 'claude-code';
 export const AGENT_LABEL = 'Claude Code';
@@ -22,7 +22,9 @@ export function encodeProjectDir(path) {
  * started in an ancestor folder whose transcript mentions the repo path.
  */
 export function findCandidates(repoRoot, projectRoots) {
-    const enc = foldPath(encodeProjectDir(repoRoot));
+    // Both spellings of the root: as given, and as the file system spells it
+    // (Windows short names, case); Claude Code names the folder after its own cwd.
+    const encs = [...new Set([repoRoot, canonicalPath(repoRoot)].map((p) => foldPath(encodeProjectDir(p))))];
     const out = [];
     for (const root of projectRoots) {
         let dirs;
@@ -34,8 +36,8 @@ export function findCandidates(repoRoot, projectRoots) {
         }
         for (const d of dirs) {
             const fd = foldPath(d);
-            const inside = fd === enc || fd.startsWith(enc + '-');
-            const ancestor = !inside && enc.startsWith(fd + '-');
+            const inside = encs.some((enc) => fd === enc || fd.startsWith(enc + '-'));
+            const ancestor = !inside && encs.some((enc) => enc.startsWith(fd + '-'));
             if (!inside && !ancestor)
                 continue;
             const dir = join(root, d);
@@ -60,6 +62,9 @@ function fileMentions(path, needle) {
     try {
         const text = readFileSync(path, 'utf8');
         if (textMentions(text, needle + '/'))
+            return true;
+        // Windows paths sit in the JSON with escaped backslashes (C:\\Users\\…).
+        if (needle.includes('\\') && textMentions(text, needle.replace(/\\/g, '\\\\') + '\\\\'))
             return true;
         const subDir = join(path.slice(0, -'.jsonl'.length), 'subagents');
         if (existsSync(subDir)) {

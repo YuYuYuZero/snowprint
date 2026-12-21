@@ -12,7 +12,7 @@ import { importExport } from '../src/importers.ts';
 
 let tmp = '';
 before(() => {
-  tmp = realpathSync(mkdtempSync(join(tmpdir(), 'sp-src-')));
+  tmp = realpathSync.native(mkdtempSync(join(tmpdir(), 'sp-src-')));
   process.env.SNOWPRINT_HOME = join(tmp, 'home');
 });
 after(() => {

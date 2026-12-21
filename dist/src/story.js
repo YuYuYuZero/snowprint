@@ -154,7 +154,7 @@ export function buildStory(opts) {
     placedCommands.sort((a, b) => (a.timestamp < b.timestamp ? -1 : a.timestamp > b.timestamp ? 1 : 0));
     // 4. Reconcile against git
     const changed = changedPaths(root, base);
-    const opRel = placed.map((p) => relative(root, p.raw.absPath)).filter((r) => r && !r.startsWith('..'));
+    const opRel = placed.map((p) => relative(root, p.raw.absPath).replace(/\\/g, '/')).filter((r) => r && !r.startsWith('..'));
     const ignored = ignoredPaths(root, [...new Set([...changed, ...opRel])]);
     log(`对账：${placed.length} 处记录的改动，${changed.length} 个变更文件`);
     const rec = reconcile({ root, base, ops: placed, commands: placedCommands, changedPaths: changed, ignored });

@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
-import { basename } from 'node:path';
+import { basename, resolve } from 'node:path';
+import { canonicalPath } from './paths.ts';
 
 /** Hash of git's empty tree; works as a base when there is no commit. */
 export const EMPTY_TREE = '4b825dc642cb6eb9a060e54bf8d69288fbee4904';
@@ -22,7 +23,9 @@ export function git(cwd: string, args: string[], opts: { input?: string; allowFa
 
 export function repoRoot(cwd: string): string | null {
   const out = git(cwd, ['rev-parse', '--show-toplevel'], { allowFail: true }).trim();
-  return out || null;
+  // Spelled the way the file system spells it: on Windows git prints C:/Users/…,
+  // agents record C:\Users\… (sometimes with 8.3 short names like RUNNER~1).
+  return out ? canonicalPath(resolve(out)) : null;
 }
 
 export function currentBranch(root: string): string | null {

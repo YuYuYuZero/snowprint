@@ -34,7 +34,7 @@ function sh(cwd: string, ...args: string[]): string {
 }
 
 function newRepo(name: string, files: Record<string, string>): string {
-  const parent = realpathSync(mkdtempSync(join(tmpdir(), 'review-test-')));
+  const parent = realpathSync.native(mkdtempSync(join(tmpdir(), 'review-test-')));
   tmpRoots.push(parent);
   const root = join(parent, name);
   mkdirSync(root);
