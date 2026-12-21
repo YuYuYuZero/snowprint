@@ -1,0 +1,14 @@
+{
+  "name": "snowprint",
+  "description": "鸿迹 Snowprint：旁观 AI 协作、沉淀节点拓扑的观察员",
+  "owner": {
+    "name": "Snowprint"
+  },
+  "plugins": [
+    {
+      "name": "snowprint",
+      "source": "./integrations/claude-code",
+      "description": "旁观你和 AI 的每一轮协作，沉淀成节点拓扑；细看改动时逐构件解读、连成关系网"
+    }
+  ]
+}

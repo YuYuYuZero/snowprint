@@ -1,0 +1,8 @@
+{
+  "description": "鸿迹观察员：会话开始时确保观察员在运行；每轮开始/结束时通知它（静默、不阻塞，失败也不影响 agent）",
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "command -v snowprint >/dev/null 2>&1 && snowprint hook session-start >/dev/null 2>&1; exit 0", "timeout": 10 }] }],
+    "UserPromptSubmit": [{ "hooks": [{ "type": "command", "command": "command -v snowprint >/dev/null 2>&1 && snowprint hook prompt >/dev/null 2>&1; exit 0", "timeout": 5 }] }],
+    "Stop": [{ "hooks": [{ "type": "command", "command": "command -v snowprint >/dev/null 2>&1 && snowprint hook stop >/dev/null 2>&1; exit 0", "timeout": 5 }] }]
+  }
+}

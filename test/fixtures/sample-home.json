@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "kind": "home",
+  "product": { "nameZh": "鸿迹", "nameEn": "Snowprint", "cli": "snowprint", "version": "0.1.0" },
+  "observer": {
+    "state": "watching",
+    "llm": "on",
+    "provider": "anthropic",
+    "queue": 1,
+    "activity": "正在观察 第 4 轮：手机上也要能玩：支持触摸拖线…",
+    "lastEventAt": "2026-12-18T10:04:02Z",
+    "error": null
+  },
+  "projects": [
+    { "key": "kite-game", "name": "kite-game", "root": "/Users/demo/kite-game", "sessions": 2, "turns": 8, "lastActivity": "2026-12-18T10:04:02Z", "active": true, "url": "/p/kite-game/", "domains": { "build": 4, "debug": 2, "review": 1, "analysis": 1 } },
+    { "key": "todo-api", "name": "todo-api", "root": "/Users/demo/todo-api", "sessions": 1, "turns": 5, "lastActivity": "2026-12-18T03:13:40Z", "active": false, "url": "/p/todo-api/", "domains": { "build": 4, "learning": 1 } },
+    { "key": "markdown-notes", "name": "markdown-notes", "root": "/Users/demo/markdown-notes", "sessions": 9, "turns": 46, "lastActivity": "2026-12-15T16:42:08Z", "active": false, "url": "/p/markdown-notes/", "domains": { "build": 19, "debug": 9, "refactor": 6, "writing": 5, "learning": 5, "review": 2 } }
+  ],
+  "profile": {
+    "from": "2026-11-28T02:14:00Z",
+    "to": "2026-12-18T10:04:02Z",
+    "intents": 59,
+    "byDomain": [
+      { "domain": "build", "intents": 27, "medianDurationSec": 640, "correctedRate": 0.19, "verifiedRate": 0.41, "deadEnds": 9 },
+      { "domain": "debug", "intents": 11, "medianDurationSec": 980, "correctedRate": 0.09, "verifiedRate": 0.73, "deadEnds": 4 },
+      { "domain": "refactor", "intents": 6, "medianDurationSec": 720, "correctedRate": 0.17, "verifiedRate": 0.83, "deadEnds": 2 },
+      { "domain": "learning", "intents": 6, "medianDurationSec": 150, "correctedRate": 0, "verifiedRate": null, "deadEnds": 0 },
+      { "domain": "writing", "intents": 5, "medianDurationSec": 420, "correctedRate": 0.4, "verifiedRate": 0.2, "deadEnds": 1 },
+      { "domain": "review", "intents": 3, "medianDurationSec": 400, "correctedRate": 0, "verifiedRate": null, "deadEnds": 0 },
+      { "domain": "analysis", "intents": 1, "medianDurationSec": 150, "correctedRate": 0, "verifiedRate": null, "deadEnds": 0 }
+    ],
+    "daily": [
+      { "day": "2026-11-28", "intents": 2 },
+      { "day": "2026-11-29", "intents": 0 },
+      { "day": "2026-11-30", "intents": 5 },
+      { "day": "2026-12-01", "intents": 4 },
+      { "day": "2026-12-02", "intents": 6 },
+      { "day": "2026-12-03", "intents": 3 },
+      { "day": "2026-12-04", "intents": 4 },
+      { "day": "2026-12-05", "intents": 0 },
+      { "day": "2026-12-06", "intents": 1 },
+      { "day": "2026-12-07", "intents": 5 },
+      { "day": "2026-12-08", "intents": 3 },
+      { "day": "2026-12-09", "intents": 4 },
+      { "day": "2026-12-10", "intents": 2 },
+      { "day": "2026-12-11", "intents": 3 },
+      { "day": "2026-12-12", "intents": 0 },
+      { "day": "2026-12-13", "intents": 0 },
+      { "day": "2026-12-14", "intents": 2 },
+      { "day": "2026-12-15", "intents": 2 },
+      { "day": "2026-12-16", "intents": 0 },
+      { "day": "2026-12-17", "intents": 4 },
+      { "day": "2026-12-18", "intents": 9 }
+    ],
+    "insights": [
+      { "title": "调试时你常先让 AI 看运行数据，平均 2 个假设后定位", "detail": "最近 11 次调试里，8 次先让 AI 打印、模拟或读取运行数据再动手改，平均提出 2 个假设、排除 1 个就找到根因。像「低帧率下风筝乱飞」那次，模拟输出直接否定了阵风假设。", "domain": "debug", "intentIds": ["i:3a7f9c21-5d4e-4b8a-9f10-2c6e8d4b1a05:4", "i:b91e04d7-28c3-4f6a-a5d2-7e1f3c9b6a84:1"] },
+      { "title": "实现功能后验证率偏低", "detail": "27 次实现功能里只有 41% 在最后一次修改后跑过检查，事后被你纠正的 5 次全都没有验证。比如按高度计分那次，打开页面看一眼就能发现方向反了。", "domain": "build", "intentIds": ["i:3a7f9c21-5d4e-4b8a-9f10-2c6e8d4b1a05:3", "i:b91e04d7-28c3-4f6a-a5d2-7e1f3c9b6a84:4"] },
+      { "title": "大改之前你会先让 AI 审查和解释", "detail": "适配手机之前，你先让 AI 审查了现有代码、又追问了阵风的设计取舍；审查里指出的「分数依赖画布像素」正好落在接下来的触摸适配上。", "domain": null, "intentIds": ["i:b91e04d7-28c3-4f6a-a5d2-7e1f3c9b6a84:2", "i:b91e04d7-28c3-4f6a-a5d2-7e1f3c9b6a84:3", "i:b91e04d7-28c3-4f6a-a5d2-7e1f3c9b6a84:4"] }
+    ]
+  }
+}

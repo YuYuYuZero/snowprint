@@ -1,0 +1,12 @@
+{
+  "name": "snowprint",
+  "version": "0.2.0",
+  "description": "鸿迹 Snowprint：旁观你和 AI 的每一轮协作，沉淀成可回看的节点拓扑（意图、证据、结论、产物、验证）；细看改动时逐构件解读、连成关系网",
+  "keywords": [
+    "observer",
+    "code-review",
+    "provenance",
+    "ai-coding",
+    "trajectory"
+  ]
+}

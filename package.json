@@ -1,0 +1,61 @@
+{
+  "name": "snowprint",
+  "version": "0.8.0",
+  "description": "鸿迹 Snowprint：旁观你和 AI 的每一次协作（Claude Code、Codex、DeepSeek Harness、ChatGPT / DeepSeek / Claude 对话导出），沉淀成左输入、右成果的工作脑图",
+  "keywords": [
+    "ai",
+    "agent",
+    "claude-code",
+    "codex",
+    "chatgpt",
+    "deepseek",
+    "mind-map",
+    "visualization",
+    "observability",
+    "code-review"
+  ],
+  "homepage": "https://github.com/YuYuYuZero/snowprint#readme",
+  "bugs": {
+    "url": "https://github.com/YuYuYuZero/snowprint/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/YuYuYuZero/snowprint.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "snowprint": "bin/snowprint.js"
+  },
+  "files": [
+    "bin",
+    "dist/src",
+    "dist/web",
+    "web/index.html",
+    "web/styles.css",
+    "integrations",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepare": "npm run build",
+    "test": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "prepublishOnly": "npm run build && node --test \"dist/test/**/*.test.js\"",
+    "review": "node bin/snowprint.js review"
+  },
+  "dependencies": {
+    "diff": "^9.0.0"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^7.1.2"
+  }
+}
