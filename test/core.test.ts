@@ -278,7 +278,7 @@ describe('content written outside line-level records', () => {
     const op = story.ops.find((o) => o.id === l.opId);
     assert.equal(l.source, 'ai');
     assert.equal(op?.basis, 'anchored');
-    assert.match(op?.command ?? '', /复制自 .*work\/game\.js/);
+    assert.match(op?.command ?? '', /复制自 .*work[\\/]game\.js/);
   });
 });
 
