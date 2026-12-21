@@ -38,7 +38,7 @@ AI 干活越来越快，人理解它干了什么的成本却没有降下来。�
 ## 三步试用
 
 ```bash
-npm install -g github:YuYuYuZero/snowprint   # 需要 Node.js 22+；第一次安装会编译，约 1 分钟
+npm install -g github:YuYuYuZero/snowprint   # 需要 Node.js 22+
 snowprint setup                              # 选模型：已登录的 Claude Code / Codex 等不用 key，也可以填 API key
 snowprint                                    # 启动观察员，浏览器打开「你的 AI 轨迹」
 ```
@@ -70,7 +70,7 @@ snowprint                                    # 启动观察员，浏览器打开
 ### 2. 安装鸿迹（三选一）
 
 ```bash
-# A. 直接从 GitHub 安装（现在就能用；安装时会自动编译）
+# A. 直接从 GitHub 安装（现在就能用）
 npm install -g github:YuYuYuZero/snowprint
 #    不想全局安装，也可以直接运行
 npx github:YuYuYuZero/snowprint
@@ -82,7 +82,7 @@ npm install -g snowprint
 # C. 从源码
 git clone https://github.com/YuYuYuZero/snowprint.git
 cd snowprint
-npm install          # 会自动编译
+npm install
 npm link             # 之后可以在任何地方运行 snowprint
 ```
 
@@ -339,6 +339,7 @@ snowprint sessions / doctor / config --init
 ## 分发与发布（维护者）
 
 - **GitHub 仓库是主页**：README、Issues、Releases；CI（`.github/workflows/ci.yml`）在 macOS、Linux、Windows × Node 22、24 上跑测试。
+- **编译产物随仓库提交**：`dist/src`、`dist/web` 是提交进仓库的，这样 `npm i -g github:YuYuYuZero/snowprint` 不用在安装时编译。改了 `src/` 或 `web/src/` 后要 `npm run build` 再提交；CI 会检查它们是不是最新的。
 - **npm**：`npm publish` 之前会自动构建并跑测试（`prepublishOnly`）；发布后用户用 `npx snowprint@latest` 或 `npm i -g snowprint`。
 - **Releases**：`npm pack` 生成 `snowprint-<版本>.tgz`，附在 GitHub Release 上，没有 npm 也能 `npm i -g ./snowprint-<版本>.tgz`。
 - **在线示例**：用 `snowprint share` 导出一个示例文件夹，放到 GitHub Pages，别人不装也能先看效果。

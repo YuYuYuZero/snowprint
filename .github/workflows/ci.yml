@@ -20,6 +20,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Built files are committed and up to date
+        if: matrix.os == 'ubuntu-latest'
+        run: git diff --exit-code --stat -- dist/src dist/web
       - name: CLI smoke test
         shell: bash
         env:
