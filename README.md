@@ -134,6 +134,7 @@ snowprint setup
 - 不想交互：`snowprint setup --provider codex`；或 `echo "$KEY" | snowprint setup --provider deepseek --key-stdin`（PowerShell：`$env:KEY | snowprint setup --provider deepseek --key-stdin`）。
 - `snowprint setup --list` 看哪些已经装好、配好；`snowprint setup --remove-key <编号>` 删除保存的 key。
 - 不配模型也能用：页面按规则生成，标题是原话的开头，没有主题聚合和提炼。配好之后不用重启观察员，回到页面再点「一键总结」就行。
+- **默认只在你点「一键总结」时调用模型**，不会在后台自己花钱。想让观察员自动解读之后的每一轮新对话（脑图随时是提炼过的），`setup` 最后会问，也可以 `snowprint setup --auto-read`（关掉：`--no-auto-read`），改完重启观察员。
 
 ### 4. 启动观察员，一键总结
 
@@ -251,7 +252,7 @@ snowprint sessions / doctor / config --init
     "qwen": { "command": "qwen" }
   },
   "llm": { "enabled": true, "provider": "auto", "model": null, "timeoutSeconds": 300, "concurrency": 4 },
-  "observer": { "llm": true, "days": 14, "backfillTurns": 6, "backfillOutlines": 3, "port": null },
+  "observer": { "llm": false, "days": 14, "backfillTurns": 6, "backfillOutlines": 3, "port": null },
   "lang": "zh"
 }
 ```
@@ -259,11 +260,11 @@ snowprint sessions / doctor / config --init
 - **`agents.claude-code.command`**：继续会话、以及作为模型提供方时调用的命令。如果你用的是包装过的启动命令，改成它即可。
 - **`agents.claude-code.configDirs`**：会话记录所在的目录。`CLAUDE_CONFIG_DIR` 会自动加入。
 - **`llm.provider`**：用 `snowprint setup` 设置，也可以直接写编号（见上面的提供方表）。
-  - `auto`（默认）：依次尝试已登录的 `claude-code`、`agy`，再试任何配好了 key 的 API 提供方；
+  - `auto`（默认）：依次尝试已登录的 `claude-code`、`codex`、`gemini-cli`、`qwen-code`、`agy`，再试任何配好了 key 的 API 提供方；
   - `off`：关闭模型。
 - **`llm.model`**：留空就用提供方的默认模型。**`llm.baseUrl`**：自定义接口或代理地址，只对当前选中的提供方生效。
-- **`observer.llm`**：每轮结束后由观察员模型解读。关掉后只用规则，节点骨架照样生成。
-- **`observer.days` / `observer.backfillTurns` / `observer.backfillOutlines`**：观察最近多少天的会话；启动时为每个项目补解读最近几轮、补整理最近几个会话。
+- **`observer.llm`**：观察员要不要在后台自动解读每一轮新对话。默认 `false`：只在你点「一键总结」（或 `topo --llm`）时调用模型，其余时候脑图按规则生成。用 `snowprint setup --auto-read` 打开。
+- **`observer.days` / `observer.backfillTurns` / `observer.backfillOutlines`**：观察最近多少天的会话；开了自动解读时，启动时为每个项目补解读最近几轮、补整理最近几个会话。
 
 ## 观察员怎么工作（模型、提示词、流程）
 

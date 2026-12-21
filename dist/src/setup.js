@@ -114,6 +114,21 @@ async function testCall(id, config, log) {
         return false;
     }
 }
+function saveAutoRead(on) {
+    updateConfigFile((c) => {
+        c.observer = { ...(c.observer ?? {}), llm: on };
+    });
+}
+const AUTO_READ_NOTE = '只在你点「一键总结」时调用模型；想让观察员自动解读之后的每一轮新对话，运行';
+/** Ask whether the observer should read new turns on its own (off unless the user says yes). */
+async function askAutoRead(io, config, log) {
+    const a = (await io.ask(`\n让观察员自动解读之后的每一轮新对话吗？会在后台持续调用这个模型；不开的话只在你点「一键总结」时调用 [y/N]${config.observer.llm ? '（现在是开启的，回车保持）' : ''}：`))
+        .trim()
+        .toLowerCase();
+    const on = a === '' ? config.observer.llm : a === 'y' || a === 'yes';
+    saveAutoRead(on);
+    log(on ? '已开启自动解读' : `自动解读关闭：${AUTO_READ_NOTE} ${PRODUCT.cli} setup --auto-read`);
+}
 function save(id, model, baseUrl) {
     updateConfigFile((c) => {
         const llm = { ...(c.llm ?? {}) };
@@ -132,6 +147,12 @@ export async function runSetup(config, flags, configFile) {
     }
     if (flags.list) {
         log(providerList(config));
+        log(`\n自动解读新轮次：${config.observer.llm ? '开启' : `关闭（${AUTO_READ_NOTE} ${PRODUCT.cli} setup --auto-read）`}`);
+        return 0;
+    }
+    if (flags.autoRead !== null && !flags.provider) {
+        saveAutoRead(flags.autoRead);
+        log(flags.autoRead ? '已开启自动解读：观察员会在后台解读每一轮新对话（重启观察员后生效）' : '已关闭自动解读：只在点「一键总结」时调用模型（重启观察员后生效）');
         return 0;
     }
     // Scripted: everything from flags.
@@ -158,6 +179,8 @@ export async function runSetup(config, flags, configFile) {
         const baseUrl = flags.baseUrl ?? (config.llm.provider === id ? config.llm.baseUrl : null);
         const model = flags.model ?? (config.llm.provider === id ? config.llm.model : null) ?? preset?.defaultModel ?? null;
         save(id, model, baseUrl);
+        if (flags.autoRead !== null)
+            saveAutoRead(flags.autoRead);
         const next = { ...config, llm: { ...config.llm, enabled: id !== 'off', provider: id, model, baseUrl } };
         log(`已设置：提供方 ${id}${model ? `，模型 ${model}` : ''}（${configFile}）`);
         if (flags.test === true && id !== 'auto' && id !== 'off')
@@ -187,6 +210,8 @@ export async function runSetup(config, flags, configFile) {
             log(`已设置：${id}`);
             if (id !== 'auto')
                 await testCall(id, { ...config, llm: { ...config.llm, provider: id, model: null, baseUrl: null } }, log);
+            await askAutoRead(io, config, log);
+            log(`\n下一步：运行 ${PRODUCT.cli}，在页面上选一个会话点「一键总结」`);
             return 0;
         }
         const preset = presetOf(id);
@@ -236,7 +261,8 @@ export async function runSetup(config, flags, configFile) {
         const t = (await io.ask('发一次很小的测试请求确认能用？只花极少的 token [Y/n]：')).trim().toLowerCase();
         if (t === '' || t === 'y' || t === 'yes')
             await testCall(id, { ...config, llm: { ...config.llm, enabled: true, provider: id, model, baseUrl } }, log);
-        log(`\n观察员在运行的话，重启后生效：${PRODUCT.cli} observe stop && ${PRODUCT.cli} observe`);
+        await askAutoRead(io, config, log);
+        log(`\n下一步：运行 ${PRODUCT.cli}，在页面上选一个会话点「一键总结」。观察员已经在运行的话，换了模型要重启：${PRODUCT.cli} observe stop && ${PRODUCT.cli}`);
         return 0;
     }
     finally {

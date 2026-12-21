@@ -5566,7 +5566,7 @@ function renderTopoTopbar(t) {
 }
 function renderObserverStatus(o, el) {
     const watching = o.state === 'watching';
-    fill(el, h('span', { class: `obs-state ${watching ? 'on' : 'off'}`, title: watching ? '观察员正在后台运行' : '静态快照，不会再更新' }, watching ? h('i', { class: 'live-dot' }) : null, watching ? '观察中' : '快照'), o.activity ? h('span', { class: 'obs-ticker', title: o.activity }, h('span', { class: 'obs-tick-in' }, o.activity)) : null, o.queue > 0 ? h('span', { class: 'obs-queue', title: '等待观察员模型解读的轮次' }, `待解读 ${o.queue}`) : null, o.llm === 'off' ? h('span', { class: 'obs-llm muted small', title: '没有开启观察员模型：只有规则生成的骨架' }, '仅规则') : null, o.error ? h('span', { class: 'obs-err', title: o.error }, '观察员出错') : null);
+    fill(el, h('span', { class: `obs-state ${watching ? 'on' : 'off'}`, title: watching ? '观察员正在后台运行' : '静态快照，不会再更新' }, watching ? h('i', { class: 'live-dot' }) : null, watching ? '观察中' : '快照'), o.activity ? h('span', { class: 'obs-ticker', title: o.activity }, h('span', { class: 'obs-tick-in' }, o.activity)) : null, o.queue > 0 ? h('span', { class: 'obs-queue', title: '等待观察员模型解读的轮次' }, `待解读 ${o.queue}`) : null, o.llm === 'off' ? h('span', { class: 'obs-llm muted small', title: '观察员不会自动解读新对话，脑图先按规则生成；在首页选一个会话点「一键总结」时才调用模型。想让它自动解读：snowprint setup --auto-read' }, '自动解读关') : null, o.error ? h('span', { class: 'obs-err', title: o.error }, '观察员出错') : null);
 }
 function refreshTopoChrome() {
     if (!ts)

@@ -31,6 +31,7 @@ const HELP = `${PRODUCT.nameZh} ${PRODUCT.nameEn} ${PRODUCT.version} —— 旁�
   ${PRODUCT.cli}                      同 observe：启动观察员，打开页面；在页面上选一个会话，点「一键总结」
   ${PRODUCT.cli} observe              启动观察员（后台常驻）并打开「你的 AI 轨迹」
   ${PRODUCT.cli} setup                选模型：已登录的 Claude Code / Codex / Gemini CLI（不用 key），或填一个 API key
+                              --auto-read / --no-auto-read：观察员要不要在后台自动解读每一轮新对话（默认不，只在点「一键总结」时调用模型）
   ${PRODUCT.cli} observe start|stop|status|open
   ${PRODUCT.cli} review [仓库路径]     打开最近一次会话的工作脑图，代码改动在最深一层（AI 解读实时填充）
   ${PRODUCT.cli} topo [仓库路径]       把一个项目的工作脑图存成离线 HTML（加 --llm：先让观察员整理最近 5 个会话，--last <n> 改数量）
@@ -375,7 +376,7 @@ export async function main(argv) {
             return 0;
         }
         case 'setup': {
-            return runSetup(config, { provider: one('provider'), model: one('model'), baseUrl: one('base-url'), keyStdin: has('key-stdin'), test: has('test') ? true : has('no-test') ? false : null, list: has('list'), removeKey: one('remove-key') }, cfgPath);
+            return runSetup(config, { provider: one('provider'), model: one('model'), baseUrl: one('base-url'), keyStdin: has('key-stdin'), test: has('test') ? true : has('no-test') ? false : null, list: has('list'), removeKey: one('remove-key'), autoRead: has('auto-read') ? true : has('no-auto-read') ? false : null }, cfgPath);
         }
         case 'config': {
             if (has('init')) {

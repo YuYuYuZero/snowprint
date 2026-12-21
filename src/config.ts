@@ -57,7 +57,7 @@ export const DEFAULT_CONFIG: Config = {
     qwen: { command: 'qwen' },
   },
   llm: { enabled: true, provider: 'auto', model: null, baseUrl: null, timeoutSeconds: 300, concurrency: 4 },
-  observer: { llm: true, days: 14, backfillTurns: 6, backfillOutlines: 3, port: null },
+  observer: { llm: false, days: 14, backfillTurns: 6, backfillOutlines: 3, port: null },
   lang: 'zh',
 };
 
