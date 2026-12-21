@@ -13,7 +13,8 @@ import { homedir } from 'node:os';
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 /* ----------------------------------------------------------------- sources */
 const URL_RE = /https?:\/\/[^\s<>"'`，。；、）)\]}|]+/g;
-const PATH_RE = /(?:^|[\s'"`(（「])((?:\/(?:Users|home|Volumes|opt|srv|mnt|data|tmp)\/|~\/)[^\s'"`，。；）)」]+)/g;
+// macOS / Linux user-like roots, `~/`, and Windows drive paths (C:\Users\…, D:/work/…, ~\…).
+const PATH_RE = /(?:^|[\s'"`(（「])((?:\/(?:Users|home|Volumes|opt|srv|mnt|data|tmp)\/|~[\\/]|[A-Za-z]:[\\/])[^\s'"`，。；）)」]+)/g;
 const AT_RE = /(?:^|\s)@([\w./-]+\.\w{1,8})\b/g;
 const READ_CMD = /^\s*(cat|head|tail|less|bat|wc|sed\s+-n|open|pdftotext|textutil|unzip\s+-l|python3?\s+-I?\s*-c)\b/;
 const NOISE_PATH = [/\/\.claude\//, /\/\.snowprint\//, /\/\.rec\//, /^\/(private\/)?tmp\//, /^\/var\/folders\//, /\/node_modules\//, /\/\.git\//, /\/dist\//];
@@ -46,7 +47,7 @@ export function urlTitle(u) {
     }
 }
 function expandHome(p) {
-    return p.startsWith('~/') ? join(homedir(), p.slice(2)) : p;
+    return p.startsWith('~/') || p.startsWith('~\\') ? join(homedir(), p.slice(2)) : p;
 }
 function isFile(abs) {
     try {

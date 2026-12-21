@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, describe, test } from 'node:test';
 import { collectDeliverables, collectSources, producedPaths } from '../src/observer/outcomes.ts';
 import type { DigestStep, DigestTurn, SessionDigest } from '../src/observer/digest.ts';
 
 // Under /tmp: prompt paths are only recognised under user-like roots (/Users, /home, /tmp…), not /var/folders.
-const base = mkdtempSync('/tmp/sp-outcomes-');
+// Windows paths are recognised by their drive letter, so the normal temp folder works there.
+const base = mkdtempSync(process.platform === 'win32' ? join(tmpdir(), 'sp-outcomes-') : '/tmp/sp-outcomes-');
 const root = join(base, 'proj');
 const next = join(base, 'notes');
 after(() => rmSync(base, { recursive: true, force: true }));
